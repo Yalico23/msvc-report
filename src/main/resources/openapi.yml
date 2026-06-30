@@ -1,0 +1,104 @@
+openapi: 3.0.1
+info:
+  title: API Report
+  description: API para la gestión de reportes
+  version: 1.0.0
+servers:
+  - url: http://localhost:8084
+    description: Servidor local
+
+paths:
+  /api/v1/report/products/banking/{customerId}:
+    get:
+      summary: Reporte de productos bancarios
+      operationId: reportProductsBanking
+      tags:
+        - Report
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          description: ID del cliente para generar el reporte
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Reporte de productos bancarios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportProductsArrayResponse'
+        '400':
+          description: Error al generar reporte de tarjeta de credito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+
+    ReportProductsArrayResponse:
+      type: object
+      properties:
+        creditCardReport:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreditCardReportObject'
+        accountReport:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountReportObject'
+
+    CreditCardReportObject:
+      type: object
+      properties:
+        type_credit_card:
+          type: string
+        number_card:
+          type: string
+        available_balance:
+          type: number
+        state:
+          type: string
+        due_date:
+          type: string
+        create_date:
+          type: string
+
+    AccountReportObject:
+      type: object
+      properties:
+        type_account:
+          type: string
+        account_number:
+          type: string
+        balance:
+          type: number
+        state:
+          type: boolean
+        account_type:
+          type: string
+        creation_date:
+          type: string
+
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: array
+          items:
+            type: string
+
+        datetime:
+          type: string
